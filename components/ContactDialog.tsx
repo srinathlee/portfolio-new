@@ -7,8 +7,9 @@ import { site } from "@/lib/site";
 
 /*
  * "Let's talk" popup: name, email and idea, sent with the "Let's connect" button.
- * Delivery: Web3Forms emails the message straight to the inbox, using the public access
- * key in lib/site.ts. Without a key, the visitor's email app opens with the message written.
+ * Delivery, in order: our own /api/contact (Gmail, once GMAIL_APP_PASSWORD is set on the
+ * server), then Web3Forms (public key in lib/site.ts), then the visitor's email app with the
+ * message already written. If sending fails, the error offers that email-app link.
  * Built on the native <dialog>: focus stays inside, Esc and the backdrop close it.
  */
 
@@ -43,13 +44,28 @@ export default function ContactDialog({ open, onClose }: { open: boolean; onClos
     const text = `Hi Srinath,\n\n${idea}\n\n— ${who}\n${email}`;
     const link = `mailto:${profile.email}?subject=${encodeURIComponent(`Let's connect — ${who}`)}&body=${encodeURIComponent(text)}`;
     setMailto(link);
+    setState("sending");
+
+    // 1. our own /api/contact (emails through Gmail). 501 means it isn't set up yet.
+    try {
+      const r = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: who, email, idea }),
+      });
+      if (r.ok) return setState("sent");
+      if (r.status !== 501) return setState("error");
+    } catch {
+      return setState("error");
+    }
+
     if (!KEY) {
-      // no form service: open the visitor's email app with everything filled in
+      // 3. no form service at all: open the visitor's email app with everything filled in
       window.location.href = link;
       setState("sent");
       return;
     }
-    setState("sending");
+    // 2. Web3Forms, straight from the browser
     try {
       // plain form data (Web3Forms' documented browser method): a "simple" request, so the
       // browser sends it straight away without a CORS preflight
