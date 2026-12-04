@@ -13,6 +13,9 @@ export const site = {
   availability: "Available worldwide",
   email: `mailto:${profile.email}`,
   resumeUrl: "/B-Srinath-Resume.pdf",
+  // Web3Forms access key for the "Let's talk" form. It is a public key (safe in the browser);
+  // NEXT_PUBLIC_WEB3FORMS_KEY in the environment overrides it.
+  formKey: "6ecab669-19c9-41fe-bf2e-c9def30e116b",
   socials: {
     linkedin: profile.linkedin,
     github: profile.github,

@@ -3,22 +3,23 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, Check, Loader2, X } from "lucide-react";
 import { profile } from "@/lib/resume";
+import { site } from "@/lib/site";
 
 /*
  * "Let's talk" popup: name, email and idea, sent with the "Let's connect" button.
- * Delivery: with NEXT_PUBLIC_WEB3FORMS_KEY set (free key from web3forms.com, it is a
- * public key and safe in the browser) the message is emailed straight to the inbox.
- * Without it, the visitor's email app opens with the message already written.
+ * Delivery: Web3Forms emails the message straight to the inbox, using the public access
+ * key in lib/site.ts. Without a key, the visitor's email app opens with the message written.
  * Built on the native <dialog>: focus stays inside, Esc and the backdrop close it.
  */
 
-const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+const KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || site.formKey;
 type State = "idle" | "sending" | "sent" | "error";
 
 export default function ContactDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [state, setState] = useState<State>("idle");
   const [name, setName] = useState("");
+  const [mailto, setMailto] = useState(""); // the same message for the email app, if sending fails
 
   // open/close the native dialog and pause smooth scrolling behind it
   useEffect(() => {
@@ -39,27 +40,27 @@ export default function ContactDialog({ open, onClose }: { open: boolean; onClos
     const who = String(f.get("name")).trim(), email = String(f.get("email")).trim(), idea = String(f.get("idea")).trim();
     setName(who.split(" ")[0]);
 
+    const text = `Hi Srinath,\n\n${idea}\n\n— ${who}\n${email}`;
+    const link = `mailto:${profile.email}?subject=${encodeURIComponent(`Let's connect — ${who}`)}&body=${encodeURIComponent(text)}`;
+    setMailto(link);
     if (!KEY) {
-      // no form service yet: open the visitor's email app with everything filled in
-      const body = `Hi Srinath,\n\n${idea}\n\n— ${who}\n${email}`;
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(`Let's connect — ${who}`)}&body=${encodeURIComponent(body)}`;
+      // no form service: open the visitor's email app with everything filled in
+      window.location.href = link;
       setState("sent");
       return;
     }
     setState("sending");
     try {
-      const r = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: KEY,
-          subject: `Portfolio: ${who} wants to connect`,
-          from_name: "Portfolio contact form",
-          name: who,
-          email,
-          message: idea,
-        }),
-      });
+      // plain form data (Web3Forms' documented browser method): a "simple" request, so the
+      // browser sends it straight away without a CORS preflight
+      const body = new FormData();
+      body.append("access_key", KEY);
+      body.append("subject", `Portfolio: ${who} wants to connect`);
+      body.append("from_name", "Portfolio contact form");
+      body.append("name", who);
+      body.append("email", email);
+      body.append("message", idea);
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body });
       const j = await r.json().catch(() => ({}));
       setState(r.ok && j.success !== false ? "sent" : "error");
     } catch {
@@ -111,8 +112,8 @@ export default function ContactDialog({ open, onClose }: { open: boolean; onClos
 
             {state === "error" && (
               <p className="cd-error" role="alert">
-                Couldn&apos;t send right now. Please try again, or email me at{" "}
-                <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                Couldn&apos;t send right now. Please try again, or{" "}
+                <a href={mailto || `mailto:${profile.email}`}>send it from your email app</a> (your message is already filled in).
               </p>
             )}
 
