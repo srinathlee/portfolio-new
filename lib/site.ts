@@ -12,17 +12,17 @@ export const site = {
   location: { city: "Hyderabad", country: "India" },
   availability: "Available worldwide",
   email: `mailto:${profile.email}`,
-  resumeUrl: "#",
+  resumeUrl: "/B-Srinath-Resume.pdf",
   socials: {
     linkedin: profile.linkedin,
     github: profile.github,
   },
   nav: [
     { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
     { label: "Work", href: "#work" },
-    { label: "Skills", href: "#skills" },
+    { label: "Services", href: "#services" },
+    { label: "Experience", href: "#experience" },
+    { label: "Process", href: "#process" },
     { label: "Contact", href: "#contact" },
   ],
 };

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { ArrowRight, Globe, Mail, Plus } from "lucide-react";
+import { ArrowDown, ArrowRight, Globe, Mail, Plus } from "lucide-react";
 import { SiReact, SiNextdotjs, SiNodedotjs } from "react-icons/si";
 import { site } from "@/lib/site";
 import Navbar from "./Navbar";
@@ -55,10 +55,10 @@ export default function Hero() {
             <a href="#work" className="btn-primary">
               View my work <ArrowRight className="btn-arrow" strokeWidth={2} />
             </a>
-            <a href="#about" className="btn-about">
-              About me
-              <span className="btn-about-ring">
-                <Plus strokeWidth={2} />
+            <a href={site.resumeUrl} className="btn-about" download="B-Srinath-Resume.pdf">
+              Download résumé
+              <span className="btn-about-ring btn-dl-ring">
+                <ArrowDown strokeWidth={2} />
               </span>
             </a>
           </div>

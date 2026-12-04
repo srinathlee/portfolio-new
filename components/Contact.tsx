@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileDown, Mail } from "lucide-react";
 import { profile } from "@/lib/resume";
 import { site } from "@/lib/site";
 import { GitHubIcon, InstagramIcon, LinkedInIcon } from "./icons";
@@ -71,6 +71,9 @@ export default function Contact() {
                 {copied ? <Check strokeWidth={2.4} /> : <Copy strokeWidth={2} />}
                 {copied ? "Copied" : "Copy email"}
               </button>
+              <a className="cx-copy cx-cv" href={site.resumeUrl} download="B-Srinath-Resume.pdf">
+                <FileDown strokeWidth={2} /> Résumé (PDF)
+              </a>
               <p className="cx-local">
                 <LocalTime /> in {site.location.city}, {site.location.country}
               </p>

@@ -189,6 +189,7 @@ a { color: inherit; text-decoration: none; }
 .btn-about-ring svg { width: calc(var(--u) * 9); height: calc(var(--u) * 9); }
 .btn-about:hover { color: var(--blue); }
 .btn-about:hover .btn-about-ring { border-color: var(--blue); transform: rotate(90deg); }
+.btn-about:hover .btn-dl-ring { transform: translateY(2px); }
 
 .avail {
   display: flex; align-items: center; gap: calc(var(--u) * 8);
@@ -1131,6 +1132,8 @@ a { color: inherit; text-decoration: none; }
 .cx-copy svg { width: 15px; height: 15px; }
 .cx-copy:hover { border-color: var(--blue); color: var(--blue); }
 .cx-copy.is-done { border-color: #16a34a; color: #16a34a; }
+.cx-cv { margin-left: -10px; }
+.cx-local { flex-basis: 100%; }
 .cx-local { --v: 1.6px; display: inline-flex; align-items: center; gap: 8px; margin: 0; font: 500 13px / 1 var(--font-display); color: var(--ink-3); }
 
 .cx-links { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
