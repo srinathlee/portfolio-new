@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+.env*.local
+
+# Mixamo source files (large; the site uses public/process/boy.glb)
+/assets/
+# local editor / assistant settings
+.claude/
