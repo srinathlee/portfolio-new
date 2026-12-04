@@ -4,18 +4,14 @@ import { useEffect, useState } from "react";
 import { ArrowRight, Moon, Sun, Menu, X } from "lucide-react";
 import { site } from "@/lib/site";
 
-function LogoMark({ className }: { className?: string }) {
+/* the BS monogram: the same mark as the favicon (app/icon.png) */
+function LogoMark() {
   return (
-    <svg className={className} viewBox="0 0 46 32" fill="none" aria-hidden>
-      <g stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" strokeLinejoin="round">
-        {/* B */}
-        <path d="M4 4 V28" />
-        <path d="M9 4 H13 C19.5 4 19.5 15 13 15 H9" />
-        <path d="M9 16.5 H14 C21.5 16.5 21.5 28 14 28 H9" />
-        {/* S */}
-        <path d="M42 6.5 C40.5 4.8 38.5 4 35.5 4 H33 C28.5 4 26.5 6.5 26.5 9.6 C26.5 12.8 28.8 14.6 32.5 15.4 L36.5 16.4 C40.2 17.3 42.5 19.2 42.5 22.4 C42.5 25.6 40.4 28 36 28 H33 C29.8 28 27.5 27.1 26 25.3" />
-      </g>
-    </svg>
+    <span className="brand-mark" aria-hidden>
+      <span>
+        B<i>S</i>
+      </span>
+    </span>
   );
 }
 
@@ -39,10 +35,7 @@ export default function Navbar() {
   return (
     <header className="nav">
       <a href="#home" className="brand" aria-label={`${site.firstName} ${site.lastName} — home`}>
-        <LogoMark className="brand-mark" />
-        <span className="brand-name">
-          <b>{site.firstName}</b> {site.lastName}
-        </span>
+        <LogoMark />
       </a>
 
       <nav className={`nav-links ${open ? "is-open" : ""}`}>
